@@ -1,6 +1,7 @@
 """あたまの たいそう：共通部分と ① 逆ストループの通しテスト（Playwright / python）
 
-使い方:  python3 tests/test_stroop.py            （画面写真も shots/ に保存）
+使い方:  python3 tests/test_stroop.py （kioku-no-heya などと同じ親フォルダに置く）
+         python3 tests/test_stroop.py            （画面写真も shots/ に保存）
          python3 tests/test_stroop.py --no-shots
          python3 tests/test_stroop.py challenge widths   （名前の一部で しぼりこみ）
 本物の時間で 30 秒のゲームを数回遊ぶので 3〜4 分かかります。
@@ -40,16 +41,18 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 
 
 def start_server():
-    handler = functools.partial(Quiet, directory=ROOT)
-    srv = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    # 4本のリポジトリを並べた親フォルダを配り、nou-tore は /nou-tore/ に（本番の Pages と同じ形）
+    handler = functools.partial(Quiet, directory=os.path.dirname(ROOT))
+    srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), handler)
+    srv.daemon_threads = True
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    return srv, "http://127.0.0.1:%d/" % srv.server_address[1]
+    return srv, "http://127.0.0.1:%d/nou-tore/" % srv.server_address[1]
 
 
 def new_page(browser, base, width=390, height=844, storage=None, init=None, touch=True):
     ctx = browser.new_context(viewport={"width": width, "height": height}, device_scale_factor=1,
                               has_touch=touch, locale="ja-JP", timezone_id="Asia/Tokyo")
-    ctx.grant_permissions(["clipboard-read", "clipboard-write"], origin=base.rstrip("/"))
+    ctx.grant_permissions(["clipboard-read", "clipboard-write"], origin=base.split("/nou-tore")[0])
     if storage is not None:
         ctx.add_init_script("try{ if(!sessionStorage.getItem('__seeded')){ localStorage.setItem(%s,%s); sessionStorage.setItem('__seeded','1'); } }catch(e){}"
                             % (json.dumps(KEY), json.dumps(storage)))
@@ -127,7 +130,8 @@ def test_top_and_first_play(browser, base):
     pg.goto(base + "index.html")
     cards = pg.locator(".card-link")
     check("トップにカードが4枚", cards.count() == 4)
-    check("②〜④は じゅんびちゅう", pg.locator(".card-link.soon").count() == 3 and pg.locator(".card-link.soon .badge").first.inner_text() == "じゅんびちゅう")
+    hrefs = [pg.get_attribute('a[data-game="%s"]' % g, "href") for g in ("memory", "domino", "hitofude")]
+    check("②〜④は それぞれの URL へのリンク", hrefs == ["../kioku-no-heya/", "../keisan-domino/", "../hitofude/"] and pg.locator(".card-link.soon").count() == 0, hrefs)
     check("今日のチャレンジに日付", pg.inner_text("#ch-date").startswith("12/") or "/" in pg.inner_text("#ch-date"))
     body = pg.inner_text("body")
     check("健康効果をうたう言葉がない", not any(w in body for w in ["認知症", "脳年齢", "予防", "若返"]))
@@ -190,8 +194,8 @@ def test_top_and_first_play(browser, base):
     check("お題が「いみ」「いろ」で切りかわる", seen_rules == {"imi", "iro"} and swaps >= 2, "swaps=%d" % swaps)
     word = pg.locator("#word")
     check("文字の色と意味が違う（ストループ）", word.get_attribute("data-meaning") != word.get_attribute("data-ink"))
-    check("文字にも形のしるし", pg.locator("#wshape svg.shape").count() == 1)
-    check("ボタンに形のしるしと名前", pg.locator("#pad .cbtn svg.shape").count() == 4 and pg.locator("#pad .cname").count() == 4)
+    check("色の見分けサポート オフ（はじめ）：形のしるしは出さない", pg.is_hidden("#wshape") and pg.locator("#pad .cbtn svg.shape").first.is_hidden())
+    check("ボタンに色の名前", pg.locator("#pad .cname").count() == 4)
 
     play_until_end(pg, NORMAL, wrong_every=7)
     check("30秒で結果画面へ", pg.is_visible("#scr-result"))
@@ -347,8 +351,8 @@ def test_challenge(browser, base):
     play_until_end(pg, NORMAL, interval=250)
     res = pg.inner_text("#scr-result")
     text = pg.inner_text("#share-text")
-    check("チャレンジの結果にごうけい", "ごうけい" in res)
-    check("チャレンジ共有文", "今日のチャレンジ" in text and "ごうけい" in text and "✅" in text, text)
+    check("チャレンジの結果から ②へ", pg.get_attribute("#ch-next", "href") == "../../kioku-no-heya/?challenge=1", pg.get_attribute("#ch-next", "href"))
+    check("チャレンジ共有文", "今日のチャレンジ" in text and "✅ ①" in text and "⬜ ②" in text, text)
     check("共有文にネタバレ（色の名前）がない", not any(w in text for w in ["あか", "あお", "みどり", "きいろ"]))
     first = pg.evaluate("NT.store.challenge().scores.stroop")
     pg.goto(base + "games/stroop.html?challenge=1")
@@ -358,7 +362,7 @@ def test_challenge(browser, base):
     play_until_end(pg, NORMAL, interval=500, wrong_every=2)
     check("チャレンジの記録は1回目の点のまま", pg.evaluate("NT.store.challenge().scores.stroop") == first)
     pg.goto(base + "index.html")
-    check("トップのチャレンジがクリア表示", "クリア" in pg.inner_text("#ch-state"), pg.inner_text("#ch-state"))
+    check("トップのチャレンジ 1/4", "1/4" in pg.inner_text("#ch-state") and pg.get_attribute("#challenge", "href") == "../kioku-no-heya/?challenge=1", pg.inner_text("#ch-state"))
     ctx.close()
 
 
@@ -390,7 +394,7 @@ def test_settings(browser, base):
     pg.click("#quit")
     check("やめたら BGM 止まる", not pg.evaluate("NT.sound.isBgmPlaying()"))
     st = stored(pg)
-    check("設定が localStorage に", st["settings"] == {"se": False, "bgm": True}, st["settings"])
+    check("設定が localStorage に", st["settings"] == {"se": False, "bgm": True, "cvd": False}, st["settings"])
     ctx.close()
 
 

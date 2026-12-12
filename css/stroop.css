@@ -218,3 +218,6 @@ body { overflow-x: hidden; }
   .stats b { font-size: 20px; }
   .res-score .num { font-size: 54px; }
 }
+
+/* 色の見分けサポート：オンのときだけ 形のしるしを出す */
+html:not(.cvd) .cbtn .shape, html:not(.cvd) #wshape, html:not(.cvd) #tut-wshape { display: none; }

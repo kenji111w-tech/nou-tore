@@ -52,3 +52,4 @@
   .card-link h3 { font-size: 17px; }
   .cards { gap: 10px; }
 }
+.card-link .art img { width: 40px; height: 40px; border-radius: 10px; border: 2px solid var(--ink); }

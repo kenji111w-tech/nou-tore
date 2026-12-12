@@ -3,7 +3,7 @@
   'use strict';
   var $ = NT.$;
 
-  $('#modals').innerHTML = NT.settingsHTML({
+  $('#modals').innerHTML = NT.settingsHTML({ cvd: true,
     extra: '<div class="setting-row"><span>お手本</span><button class="btn small" id="reset-tut">もう一度 見る</button></div>' +
       '<div class="setting-row"><span>記録</span><button class="btn small" id="clear-all">ぜんぶ けす</button></div>'
   }) + NT.stampCardHTML();
@@ -45,8 +45,8 @@
       var st = NT.store.modeStats(g.id, g.mode);
       var art = g.id === 'stroop' ? '<span class="art">' + SHAPES.map(function (s, i) {
         return '<span style="color:' + ['#D55E00', '#0072B2', '#009E73', '#F0E442'][i] + '">' + NT.shapeSVG(s) + '</span>';
-      }).join('') + '</span>' : '';
-      return '<a class="card-link" href="' + g.url + '" data-game="' + g.id + '">' + art + '<span class="no">' + g.no + '</span><h3>' + NT.esc(g.title) + '</h3>' +
+      }).join('') + '</span>' : '<span class="art"><img src="' + NT.esc(NT.urlFor(g, 'icons/icon-192.png')) + '" alt="" width="44" height="44" loading="lazy"></span>';
+      return '<a class="card-link" href="' + NT.esc(NT.urlFor(g)) + '" data-game="' + g.id + '">' + art + '<span class="no">' + g.no + '</span><h3>' + NT.esc(g.title) + '</h3>' +
         '<p>' + NT.esc(g.sub) + '</p><span class="best">' + (st.best === null ? 'はじめて' : 'ベスト ' + st.best + g.unit) + '</span></a>';
     }).join('');
 
@@ -61,11 +61,11 @@
     if (cs.complete) {
       $('#ch-state').textContent = 'クリア！ ごうけい ' + cs.total + '点';
       $('#ch-arrow').textContent = 'けっか ›';
-      a.href = cs.games[cs.games.length - 1].url + '?challenge=1&view=1';
+      a.href = NT.urlFor(cs.games[cs.games.length - 1], '?challenge=1&view=1');
     } else {
       $('#ch-state').textContent = cs.done ? (cs.done + '/' + cs.count + ' おわり') : 'まだ あそんでいません';
       $('#ch-arrow').textContent = cs.done ? 'つづき ›' : 'はじめる ›';
-      a.href = cs.next.url + '?challenge=1';
+      a.href = NT.urlFor(cs.next, '?challenge=1');
     }
     // スタンプ
     var t = NT.parseDate(NT.today());

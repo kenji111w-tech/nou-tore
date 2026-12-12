@@ -120,7 +120,7 @@
 
   $('#to-top').innerHTML = NT.icon.back;
   $('#open-settings').innerHTML = NT.icon.speaker;
-  $('#modals').innerHTML = NT.settingsHTML() + NT.stampCardHTML();
+  $('#modals').innerHTML = NT.settingsHTML({ cvd: true }) + NT.stampCardHTML();
   NT.bindSettings();
   var paintCal = NT.bindStampCard();
   $('#open-settings').addEventListener('click', function () { NT.openModal('settings'); });
@@ -388,8 +388,9 @@
     }
     h += '<div class="panel"><h3>けっかを おくる（問題の中身は 入りません）</h3>' + NT.shareBlockHTML(shareText) + '</div>';
     var cs2 = isChallenge ? NT.challengeStatus() : null;
+    if (cs2) cs2.next = NT.challengeNext(GAME);
     h += '<div class="res-actions">' +
-      (cs2 && cs2.next ? '<a class="btn primary" href="../' + cs2.next.url + '?challenge=1">つぎの ゲームへ</a>' : '<button class="btn primary" id="again">もう一度</button>') +
+      (cs2 ? NT.challengeNextHTML(GAME) : '<button class="btn primary" id="again">もう一度</button>') +
       '<a class="btn" href="../index.html">トップへ</a>' +
       '<button class="btn" id="res-ready">' + (isChallenge ? 'もどる' : 'モードを えらぶ') + '</button></div>';
     el.innerHTML = h;

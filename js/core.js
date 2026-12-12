@@ -62,7 +62,7 @@
   function num(v) { return typeof v === 'number' && isFinite(v) ? v : null; }
 
   function defaults() {
-    return { v: 1, settings: { se: true, bgm: true }, tutorial: {}, games: {}, stamps: {}, challenge: {} };
+    return { v: 1, settings: { se: true, bgm: true, cvd: false }, tutorial: {}, games: {}, stamps: {}, challenge: {} };
   }
   function cleanRecord(r) {
     if (!isObj(r) || num(r.score) === null) return null;
@@ -109,6 +109,7 @@
     if (isObj(d.settings)) {
       out.settings.se = d.settings.se !== false;
       out.settings.bgm = d.settings.bgm !== false;
+      out.settings.cvd = d.settings.cvd === true; // 色の見分けサポート（初期オフ）
     }
     if (isObj(d.tutorial)) for (var t in d.tutorial) out.tutorial[t] = !!d.tutorial[t];
     if (isObj(d.games)) for (var id in d.games) out.games[id] = cleanGame(d.games[id]);

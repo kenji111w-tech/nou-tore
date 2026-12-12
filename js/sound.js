@@ -66,6 +66,26 @@
       [523, 659, 784, 1047].forEach(function (f, i) { tone(f, t + i * 0.09, 0.3, 'triangle', 0.12); });
     },
     tap: function (t) { tone(520, t, 0.05, 'sine', 0.08); },
+    clack: function (t, lv) { // ドミノを置く・線を引く：コトッ
+      var f = 300 + Math.min(lv || 0, 30) * 12;
+      tone(f, t, 0.06, 'square', 0.05, null, f * 0.7);
+      tone(f * 2.4, t, 0.04, 'sine', 0.08);
+    },
+    fanfare: function (t) {
+      [523, 659, 784, 659, 784, 1047].forEach(function (f, i) {
+        tone(f, t + i * 0.1, i === 5 ? 0.5 : 0.14, 'triangle', 0.13);
+      });
+      tone(262, t + 0.5, 0.5, 'sine', 0.12);
+    },
+    fall: function (t, n) { // ドミノが倒れる：タタタタ…
+      var k = Math.max(4, Math.min(n || 8, 24));
+      for (var i = 0; i < k; i++) tone(420 - i * 8, t + i * 0.07, 0.05, 'square', 0.045, null, 200);
+    },
+    sparkle: function (t) {
+      [1568, 2093, 2637, 3136, 2637, 3520].forEach(function (f, i) { tone(f, t + i * 0.06, 0.18, 'sine', 0.05); });
+    },
+    dark: function (t) { tone(330, t, 0.18, 'sine', 0.05, null, 220); },
+    undo: function (t) { tone(600, t, 0.08, 'sine', 0.08, null, 400); },
     stamp: function (t) {
       tone(220, t, 0.12, 'sine', 0.25, null, 110);
       tone(1568, t + 0.1, 0.25, 'sine', 0.06);

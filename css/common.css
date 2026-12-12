@@ -143,3 +143,21 @@ h1, h2, h3 { margin: 0; line-height: 1.25; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* 設定のせつめい・記録・チャレンジ（4本で共通） */
+.setting-row > span { display: flex; flex-direction: column; }
+.setting-note { font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.rec-panel { margin-bottom: 10px; }
+.rec-panel h3 { font-size: 18px; color: var(--ink); }
+.rec-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0 2px; }
+.rec-nums div { text-align: center; background: var(--paper); border-radius: 10px; padding: 4px 2px; }
+.rec-nums span { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.rec-nums b { font-size: 20px; }
+.rec-nums small { font-size: 12px; margin-left: 1px; }
+.ch-panel .ch-mine { margin: 0 0 6px; font-weight: 800; }
+.ch-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.ch-list li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 10px; border-radius: 10px; background: var(--paper); font-weight: 700; font-size: 16px; }
+.ch-list li.done { background: #e9f4ef; }
+.ch-list li.me { outline: 2px solid var(--navy); }
+.ch-total { margin: 8px 0 0; text-align: center; font-size: 22px; font-weight: 900; }
+.ch-total b { font-size: 34px; color: var(--accent-ink); }
