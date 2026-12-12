@@ -1,0 +1,54 @@
+/* トップ画面 */
+.top-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo img { width: 52px; height: 52px; border-radius: 14px; border: 2px solid var(--ink); }
+.logo h1 { font-size: 26px; letter-spacing: .04em; }
+.logo small { display: block; font-size: 14px; color: var(--ink-2); font-weight: 700; letter-spacing: 0; }
+
+.challenge {
+  position: relative; display: block; text-decoration: none; color: #fff;
+  background: var(--navy); border-radius: var(--radius); padding: 16px 16px 14px;
+  border: 2px solid var(--navy); box-shadow: 0 4px 0 #0e1424; margin-bottom: 18px; overflow: hidden;
+}
+.challenge::after {
+  content: ""; position: absolute; right: -30px; top: -30px; width: 130px; height: 130px; border-radius: 50%;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.07) 0 8px, transparent 8px 16px);
+}
+.challenge .tag { display: inline-block; background: var(--accent); color: #fff; font-size: 14px; font-weight: 800; border-radius: 20px; padding: 2px 10px; }
+.challenge h2 { font-size: 24px; margin: 6px 0 2px; }
+.challenge p { margin: 0; font-size: 16px; opacity: .9; }
+.challenge .ch-games { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.challenge .ch-games span { background: rgba(255,255,255,.12); border-radius: 10px; padding: 4px 10px; font-size: 15px; font-weight: 700; }
+.challenge .ch-games span.done { background: #fff; color: var(--navy); }
+.challenge .ch-go { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 18px; }
+.challenge .ch-go .arrow { background: #fff; color: var(--navy); border-radius: 12px; padding: 6px 14px; }
+
+.section-title { font-size: 18px; color: var(--ink-2); margin: 0 0 10px; font-weight: 800; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.card-link {
+  position: relative; display: flex; flex-direction: column; gap: 4px; min-height: 150px;
+  background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius);
+  box-shadow: 0 4px 0 var(--ink); padding: 12px; color: var(--ink); text-decoration: none;
+  touch-action: manipulation;
+}
+.card-link:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.card-link .no { font-size: 30px; font-weight: 800; line-height: 1; }
+.card-link h3 { font-size: 19px; }
+.card-link p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.35; }
+.card-link .best { margin-top: auto; font-size: 15px; font-weight: 800; }
+.card-link .art { position: absolute; right: 10px; top: 10px; display: flex; gap: 3px; }
+.card-link .art .shape { width: 16px; height: 16px; stroke: #222; stroke-width: 6; }
+.card-link.soon { border-style: dashed; box-shadow: none; color: var(--ink-2); background: #efe9dc; cursor: default; }
+.card-link.soon .badge { margin-top: auto; align-self: flex-start; background: #ddd4c2; color: var(--ink); font-size: 15px; font-weight: 800; padding: 3px 10px; border-radius: 10px; }
+
+.top-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+.top-actions .btn { min-height: 60px; }
+.stamp-mini { font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.note { margin-top: 18px; text-align: center; font-size: 13px; color: var(--ink-2); }
+
+@media (max-width: 350px) {
+  .logo h1 { font-size: 22px; }
+  .card-link { padding: 10px; min-height: 140px; }
+  .card-link h3 { font-size: 17px; }
+  .cards { gap: 10px; }
+}

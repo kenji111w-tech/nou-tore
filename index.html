@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>あたまの たいそう</title>
+<meta name="description" content="1回30秒からの ちいさな頭の体操ゲーム集">
+<meta name="theme-color" content="#1f2a44">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="たいそう">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/top.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="top-head">
+    <div class="logo">
+      <img src="icons/icon-192.png" alt="" width="52" height="52">
+      <h1>あたまの たいそう<small>1回 30秒からの 頭の体操</small></h1>
+    </div>
+    <button class="iconbtn" id="open-settings" aria-label="せってい"></button>
+  </header>
+
+  <a class="challenge" id="challenge" href="#">
+    <span class="tag" id="ch-date">今日</span>
+    <h2>今日のチャレンジ</h2>
+    <p id="ch-desc">きょうの問題は みんな同じ。ごうけい点で きそおう</p>
+    <div class="ch-games" id="ch-games"></div>
+    <div class="ch-go"><span id="ch-state">まだ あそんでいません</span><span class="arrow" id="ch-arrow">はじめる ›</span></div>
+  </a>
+
+  <h2 class="section-title">ゲームを えらぶ</h2>
+  <div class="cards" id="cards"></div>
+
+  <div class="top-actions">
+    <button class="btn" id="open-stamps"><span id="stamp-ico"></span><span>スタンプ<br><span class="stamp-mini" id="stamp-mini"></span></span></button>
+    <button class="btn" id="open-settings2"><span id="gear-ico"></span>せってい</button>
+  </div>
+  <p class="note">記録は この端末の中にだけ 保存されます</p>
+</main>
+
+<div id="modals"></div>
+
+<script src="js/core.js"></script>
+<script src="js/games.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/top.js"></script>
+</body>
+</html>
