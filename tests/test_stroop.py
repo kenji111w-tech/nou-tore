@@ -230,6 +230,7 @@ def test_top_and_first_play(browser, base):
     # スタンプカード
     pg.click("#res-stamps")
     pg.wait_for_selector("#stampcard:not([hidden])")
+    pg.wait_for_timeout(2200)  # 開くアニメーションとトーストが終わるまで
     check("スタンプカードに今日の押印", pg.locator('.cal-cell.today.stamped .stamp-mark').count() == 1)
     shot(pg, "stampcard.png")
     pg.click("#stampcard [data-close]")

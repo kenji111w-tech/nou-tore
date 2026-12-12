@@ -408,8 +408,8 @@
   function moveHand(hand, btn) {
     var pad = $('#tut-pad');
     var pr = pad.getBoundingClientRect(), br = btn.getBoundingClientRect();
-    hand.style.left = (br.left - pr.left + br.width / 2 - 14) + 'px';
-    hand.style.top = (br.top - pr.top + br.height / 2 - 10) + 'px';
+    hand.style.left = (br.left - pr.left + br.width / 2 + 8) + 'px';
+    hand.style.top = (br.top - pr.top + br.height / 2 - 26) + 'px';
   }
   function runTutorial() {
     tutClear();
@@ -440,7 +440,7 @@
     });
     tutAt(4200, function () { press('ao'); });
     tutAt(6500, function () {
-      $('#tut-cap').innerHTML = '30びょうで たくさん正解！<br>まちがえると のこり時間 −2びょう';
+      $('#tut-cap').innerHTML = '30びょうで たくさん正解！<br>まちがえると −2びょう';
       $('#tut-actions').hidden = false;
     });
   }

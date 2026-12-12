@@ -123,7 +123,9 @@
       var last = p[3] === n - 1;
       svg += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (last ? 5.5 : 4) + '" class="' + (last ? 'pt now' : 'pt') + '"/>';
       if (last || k === pts.length - 1 || p[2] === Math.max.apply(null, vals)) {
-        svg += '<text x="' + Math.min(W - 12, Math.max(12, p[0])).toFixed(1) + '" y="' + (p[1] - 9).toFixed(1) + '" class="val" text-anchor="middle">' + p[2] + '</text>';
+        var anchor = p[0] > W - 40 ? 'end' : p[0] < 40 ? 'start' : 'middle';
+        var tx = anchor === 'end' ? Math.min(W - 2, p[0] + 6) : anchor === 'start' ? Math.max(2, p[0] - 6) : p[0];
+        svg += '<text x="' + tx.toFixed(1) + '" y="' + (p[1] - 9).toFixed(1) + '" class="val" text-anchor="' + anchor + '">' + p[2] + '</text>';
       }
     });
     svg += '</svg>';

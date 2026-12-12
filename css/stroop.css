@@ -15,7 +15,7 @@ body { overflow-x: hidden; }
 .howto .ex .big { font-size: 28px; display: block; }
 .howto .ex.imi { background: #fff; border: 3px solid var(--navy); }
 .howto .ex.iro { background: var(--navy); color: #fff; border: 3px solid var(--navy); }
-.howto .ex .w { display: inline-block; font-size: 22px; margin-top: 2px; }
+.howto .ex .w { display: inline-block; font-size: 22px; margin-top: 4px; background: #fbf8f2; border-radius: 10px; padding: 0 10px; border: 2px solid #1b1b1b; }
 .howto .ex .ans { display: block; font-size: 15px; margin-top: 4px; }
 .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
 .mode-btn {
@@ -47,7 +47,7 @@ body { overflow-x: hidden; }
 .timebar { height: 14px; border-radius: 8px; background: #e2dacb; overflow: hidden; border: 2px solid var(--ink); }
 .timebar i { display: block; height: 100%; width: 100%; background: var(--navy); transform-origin: left; }
 .timebar.low i { background: repeating-linear-gradient(-45deg, #b23a00 0 8px, #d55e00 8px 16px); }
-.timenum { font-size: 15px; font-weight: 800; margin-top: 2px; }
+.timenum { font-size: 15px; font-weight: 800; margin-top: 2px; white-space: nowrap; }
 .scorebox { text-align: right; min-width: 82px; }
 .scorebox b { display: block; font-size: 28px; line-height: 1.05; }
 .scorebox span { font-size: 13px; font-weight: 700; color: var(--ink-2); }
@@ -170,7 +170,8 @@ body { overflow-x: hidden; }
 }
 .tut[hidden] { display: none; }
 .tut-box { position: relative; width: 100%; max-width: 420px; background: var(--paper); border-radius: 22px; padding: 14px; }
-.tut-box h2 { font-size: 22px; text-align: center; margin-bottom: 6px; }
+.tut-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.tut-head h2 { font-size: 22px; }
 .tut-cap { min-height: 58px; font-size: 18px; font-weight: 800; text-align: center; margin: 0 0 8px; line-height: 1.4; }
 .tut-cap em { font-style: normal; background: #fff3e6; border-bottom: 3px solid var(--accent); padding: 0 3px; }
 .tut .rule { min-height: 72px; }
@@ -184,7 +185,6 @@ body { overflow-x: hidden; }
 .tut-hand { position: absolute; width: 54px; height: 54px; z-index: 3; transition: left .7s ease-in-out, top .7s ease-in-out, transform .15s; pointer-events: none; left: 50%; top: 110%; }
 .tut-hand.tap { transform: scale(.85); }
 .tut-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-.tut-skip { position: absolute; right: 10px; top: 10px; }
 
 @media (max-height: 700px) {
   .rule { min-height: 76px; }
@@ -195,7 +195,9 @@ body { overflow-x: hidden; }
 }
 @media (max-height: 640px) {
   .tut-box { padding: 10px; }
-  .tut-box h2 { font-size: 18px; margin-bottom: 2px; }
+  .tut-head h2 { font-size: 18px; }
+  .tut-head { margin-bottom: 2px; }
+  .tut-head .btn { min-height: 34px; }
   .tut-cap { font-size: 16px; min-height: 46px; margin-bottom: 4px; }
   .tut .rule { min-height: 56px; padding: 6px 10px; }
   .tut .rule .rtext { font-size: 30px; }
@@ -208,6 +210,8 @@ body { overflow-x: hidden; }
   .tut-actions .btn { min-height: 46px; }
 }
 @media (max-width: 350px) {
+  .timenum { font-size: 13px; }
+  .scorebox { min-width: 64px; }
   .word { font-size: 54px; }
   .rule .rtext { font-size: 44px; }
   .cbtn .cname { font-size: 17px; padding: 0 6px; }
