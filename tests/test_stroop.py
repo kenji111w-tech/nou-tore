@@ -209,8 +209,7 @@ def test_top_and_first_play(browser, base):
           and st["games"]["stroop"]["modes"]["normal"]["last"]["acc"] > 0)
     check("スタンプを保存", "stroop" in st["stamps"].get(today, []))
     check("今日の日付は JST", today == pg.evaluate("""(function(){var t=new Date(Date.now()+9*3600e3);return t.toISOString().slice(0,10)})()"""))
-    shot(pg, "result.png")
-    shot(pg, "result-full.png", full=True)
+    shot(pg, "result-first.png")
 
     # 共有
     text = pg.inner_text("#share-text")
@@ -232,7 +231,7 @@ def test_top_and_first_play(browser, base):
     pg.wait_for_selector("#stampcard:not([hidden])")
     pg.wait_for_timeout(2200)  # 開くアニメーションとトーストが終わるまで
     check("スタンプカードに今日の押印", pg.locator('.cal-cell.today.stamped .stamp-mark').count() == 1)
-    shot(pg, "stampcard.png")
+    shot(pg, "stampcard-first.png")
     pg.click("#stampcard [data-close]")
 
     # 2回目：前回・ベストとの比較
@@ -276,8 +275,15 @@ def test_seeded_history_unlock_hard(browser, base):
     check("むずかしさ Lv.1 表示", "Lv.1" in pg.inner_text("#lv-label"))
     pg.click("#start")
     wait_running(pg)
-    play_until_end(pg, NORMAL, interval=200)
+    play_until_end(pg, NORMAL, interval=700, wrong_every=12)  # 人に近い速さで
     res = pg.inner_text("#scr-result")
+    shot(pg, "result.png")
+    shot(pg, "result-full.png", full=True)
+    pg.click("#res-stamps")
+    pg.wait_for_selector("#stampcard:not([hidden])")
+    pg.wait_for_timeout(600)
+    shot(pg, "stampcard.png")
+    pg.click("#stampcard [data-close]")
     check("前回(210)・ベスト(240)と比較", "210" in pg.inner_text("#res-cmp") and "240" in pg.inner_text("#res-cmp"))
     check("ベスト更新の表示", "ベスト こうしん" in res)
     check("グラフに過去の日の点（6点）", pg.locator("#res-graph .pt").count() == 6, pg.locator("#res-graph .pt").count())
