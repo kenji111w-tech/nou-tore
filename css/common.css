@@ -36,6 +36,7 @@ button, a.btn { font-family: inherit; }
   padding: calc(14px + var(--sat)) calc(16px + var(--sar)) calc(20px + var(--sab)) calc(16px + var(--sal));
 }
 h1, h2, h3 { margin: 0; line-height: 1.25; }
+[hidden] { display: none !important; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .ico { width: 1.2em; height: 1.2em; vertical-align: -0.22em; }
