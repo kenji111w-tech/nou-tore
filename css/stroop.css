@@ -221,3 +221,64 @@ body { overflow-x: hidden; }
 
 /* 色の見分けサポート：オンのときだけ 形のしるしを出す */
 html:not(.cvd) .cbtn .shape, html:not(.cvd) #wshape, html:not(.cvd) #tut-wshape { display: none; }
+
+/* --- KYUPPO UI（bright）に合わせた 逆ストループ の調整（見た目のみ） --- */
+:root[data-kyu-theme] .bar h1 { font-size: 24px; }
+:root[data-kyu-theme] .howto .ex { border-radius: var(--kyu-r-lg); font-size: 17px; }
+:root[data-kyu-theme] .howto .ex.imi { background: var(--kyu-surface); border-color: var(--kyu-ink); }
+:root[data-kyu-theme] .howto .ex.iro { background: var(--navy); border-color: var(--navy); }
+:root[data-kyu-theme] .mode-btn { border-radius: var(--kyu-r); font-size: 21px; box-shadow: 0 var(--kyu-depth) 0 var(--kyu-ink); transition: transform .07s ease-out, box-shadow .07s ease-out; }
+:root[data-kyu-theme] .mode-btn:active:not(.locked) { transform: translateY(3px); box-shadow: 0 1px 0 var(--kyu-ink); }
+:root[data-kyu-theme] .mode-btn[aria-pressed="true"] { background: var(--navy); box-shadow: inset 0 0 0 3px #fff, 0 var(--kyu-depth) 0 var(--kyu-ink); }
+:root[data-kyu-theme] .mode-btn[aria-pressed="true"]::before { color: var(--kyu-key); }
+:root[data-kyu-theme] .mode-btn.locked { background: var(--kyu-bg-2); box-shadow: none; }
+:root[data-kyu-theme] .info-line { border-radius: var(--kyu-r); font-size: 17px; background: var(--kyu-surface); gap: 8px; }
+:root[data-kyu-theme] #best-label { white-space: nowrap; font-size: 19px; font-weight: 900; }
+:root[data-kyu-theme] .lv-dots { letter-spacing: 0; }
+:root[data-kyu-theme] .ch-banner { border-radius: var(--kyu-r); }
+:root[data-kyu-theme] .ch-banner b { color: var(--kyu-key); }
+/* プレイ中 */
+:root[data-kyu-theme] .timebar { background: var(--kyu-bg-2); }
+:root[data-kyu-theme] .timenum { font-size: 16px; }
+:root[data-kyu-theme] .scorebox b { font-family: var(--kyu-num); font-size: 32px; }
+:root[data-kyu-theme] .combo { color: var(--kyu-ink); }
+:root[data-kyu-theme] .combo .mult { background: var(--kyu-key); color: var(--kyu-key-ink); border: 2px solid var(--kyu-key-ink); }
+:root[data-kyu-theme] .rule .swaptag { background: var(--kyu-key); color: var(--kyu-key-ink); border-color: var(--kyu-key-ink); }
+:root[data-kyu-theme] .rule, :root[data-kyu-theme] .wordcard { border-radius: var(--kyu-r-lg); }
+:root[data-kyu-theme] .wordcard { background: var(--kyu-surface); }
+:root[data-kyu-theme] .wordcard[data-rule="iro"] { background: var(--kyu-surface-2); }
+:root[data-kyu-theme] .cbtn { border-radius: var(--kyu-r-lg); box-shadow: 0 var(--kyu-depth) 0 #1b1b1b; transition: transform .06s ease-out, box-shadow .06s ease-out; }
+:root[data-kyu-theme] .cbtn:active, :root[data-kyu-theme] .cbtn.pressed { transform: translateY(3px); box-shadow: 0 1px 0 #1b1b1b; }
+:root[data-kyu-theme] .cbtn .cname { font-size: 20px; }
+:root[data-kyu-theme] .countdown { background: color-mix(in srgb, var(--kyu-bg) 97%, transparent); font-family: var(--kyu-num); }
+/* 結果：点数 → 自己ベスト → くらべ → すぐ「もう一度」→ くわしい記録 の順に（並びは CSS だけで入れかえ） */
+:root[data-kyu-theme] #scr-result:not([hidden]) { display: flex; flex-direction: column; }
+:root[data-kyu-theme] #scr-result > .res-actions { order: 1; margin: 2px 0 14px; }
+:root[data-kyu-theme] #scr-result > .notice, :root[data-kyu-theme] #scr-result > .panel { order: 2; }
+:root[data-kyu-theme] .stats span { font-size: 13px; white-space: nowrap; }
+:root[data-kyu-theme] .res-actions .primary { min-height: 66px; font-size: 22px; letter-spacing: .16em; }
+:root[data-kyu-theme] .stamp-mark { color: #C4471A; }
+/* 低い画面：説明を小さくして「スタート」を最初の画面に入れる（右下の刻印とも重ならない） */
+@media (max-height: 700px) {
+  :root[data-kyu-theme] .howto { gap: 8px; margin-bottom: 10px; }
+  :root[data-kyu-theme] .howto .ex { padding: 6px 8px; }
+  :root[data-kyu-theme] .howto .ex .ico { width: 22px; height: 22px; }
+  :root[data-kyu-theme] .howto .ex .big { font-size: 22px; }
+  :root[data-kyu-theme] .modes { margin-bottom: 10px; }
+  :root[data-kyu-theme] .mode-btn { min-height: 72px; }
+  :root[data-kyu-theme] .info-line { padding: 6px 12px; margin-bottom: 10px; }
+}
+@media (max-height: 600px) {
+  :root[data-kyu-theme] .howto .ex .ico, :root[data-kyu-theme] .howto .ex .ans { display: none; }
+  :root[data-kyu-theme] .mode-btn small { display: none; }
+  :root[data-kyu-theme] .mode-btn { min-height: 56px; }
+  :root[data-kyu-theme] .ready-actions .btn:not(.primary) { min-height: 48px; }
+}
+:root[data-kyu-theme] .res-actions .btn:not(.primary) { font-size: 17px; white-space: nowrap; padding: 8px 6px; }
+/* 低い画面（320x568 など）：結果の点数を少し小さくして「もう一度」を刻印より上に */
+@media (max-height: 600px) {
+  :root[data-kyu-theme] #scr-result .res-score { padding: 12px 10px 14px; }
+  :root[data-kyu-theme] #scr-result .res-score .num { font-size: 60px; }
+  :root[data-kyu-theme] #scr-result .res-score .newbest { margin-top: 8px; }
+  :root[data-kyu-theme] #scr-result .stats div, :root[data-kyu-theme] #scr-result .cmp div { padding-top: 4px; padding-bottom: 4px; }
+}

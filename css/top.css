@@ -53,3 +53,29 @@
   .cards { gap: 10px; }
 }
 .card-link .art img { width: 40px; height: 40px; border-radius: 10px; border: 2px solid var(--ink); }
+
+/* --- KYUPPO UI（bright）に合わせた トップ画面の調整（見た目のみ） --- */
+:root[data-kyu-theme] .logo h1 { font-size: 27px; }
+:root[data-kyu-theme] .logo small { font-size: 15px; }
+:root[data-kyu-theme] .logo img { border-radius: var(--kyu-r); }
+:root[data-kyu-theme] .challenge { border-radius: var(--kyu-r-lg); box-shadow: 0 var(--kyu-depth) 0 #0e1424; }
+:root[data-kyu-theme] .challenge .tag { background: var(--kyu-key); color: var(--kyu-key-ink); }
+:root[data-kyu-theme] .challenge .ch-go .arrow { background: var(--kyu-key); color: var(--kyu-key-ink); border-radius: var(--kyu-r); padding: 8px 16px; box-shadow: 0 3px 0 var(--kyu-key-ledge); }
+:root[data-kyu-theme] .challenge:active .ch-go .arrow { transform: translateY(2px); box-shadow: 0 1px 0 var(--kyu-key-ledge); }
+:root[data-kyu-theme] .section-title { font-size: 19px; color: var(--kyu-ink); }
+:root[data-kyu-theme] .card-link { border-radius: var(--kyu-r-lg); box-shadow: 0 var(--kyu-depth) 0 var(--kyu-ink); transition: transform .07s ease-out, box-shadow .07s ease-out; }
+:root[data-kyu-theme] .card-link:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--kyu-ink); }
+:root[data-kyu-theme] .card-link .no { font-family: var(--kyu-num); font-size: 32px; }
+:root[data-kyu-theme] .card-link h3 { font-size: 20px; }
+:root[data-kyu-theme] .card-link p { font-size: 15px; }
+:root[data-kyu-theme] .card-link .best { font-size: 16px; }
+:root[data-kyu-theme] .card-link .art img { border-radius: 10px; }
+:root[data-kyu-theme] .card-link:focus-visible { outline: 3px solid var(--kyu-key); outline-offset: 3px; }
+:root[data-kyu-theme] .note { font-size: 14px; }
+:root[data-kyu-theme] .challenge .ch-go { gap: 8px; }
+:root[data-kyu-theme] .challenge .ch-go .arrow { white-space: nowrap; flex: none; }
+@media (max-width: 350px) {
+  :root[data-kyu-theme] .logo h1 { font-size: 21px; letter-spacing: 0; }
+  :root[data-kyu-theme] .challenge .ch-go { font-size: 16px; }
+  :root[data-kyu-theme] .card-link h3 { font-size: 18px; }
+}
