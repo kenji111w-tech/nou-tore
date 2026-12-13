@@ -399,6 +399,7 @@
     var ag = $('#again'); if (ag) ag.addEventListener('click', start);
     $('#res-ready').addEventListener('click', function () { paintReady(); show('scr-ready'); });
     show('scr-result');
+    kyuSay(cmp.isBest && !cmp.firstTime ? 'ベスト こうしん！ すごい！' : 'おつかれさま！ 切りかえ、じょうずだったよ');
     if (newStamp) setTimeout(function () { NT.sound.play('stamp'); }, 350);
   }
 
@@ -448,6 +449,7 @@
   function openTutorial() {
     $('#tut').hidden = false;
     runTutorial();
+    kyuSay('上の 合図を 見て、「いみ」か「いろ」で 答えてね');
   }
   function closeTutorial() {
     tutClear();
@@ -467,6 +469,12 @@
   paintReady();
   show('scr-ready');
   if (!NT.store.tutorialSeen(GAME)) openTutorial();
+
+  /* キュッポ工房キット（https://kenji111w-tech.github.io/kit/）。一覧の「▶ チュートリアル」（?tutorial=1）から来たら、最初に お手本 */
+  function kyuSay(t) { try { var k = window.KyuppoBrand; if (k && k.say && t) k.say(t); } catch (e) {} }
+  var KB = window.KyuppoBrand = window.KyuppoBrand || {};
+  KB.onTutorial = function () { if ($('#tut').hidden) openTutorial(); };
+  if (/[?&]tutorial=1(&|$)/.test(location.search)) window.addEventListener('load', function () { if (!KB.ready && $('#tut').hidden) openTutorial(); });
 
   // テスト・確認用に答えだけ見られるようにする（遊びには影響しない）
   window.__stroop = {

@@ -161,3 +161,9 @@ h1, h2, h3 { margin: 0; line-height: 1.25; }
 .ch-list li.me { outline: 2px solid var(--navy); }
 .ch-total { margin: 8px 0 0; text-align: center; font-size: 22px; font-weight: 900; }
 .ch-total b { font-size: 34px; color: var(--accent-ink); }
+
+/* キュッポ工房の帯（キット https://kenji111w-tech.github.io/kit/ が入れる。読めないときは高さ0） */
+#other-games-slot.kyb-slot-filled { margin-bottom: 10px; }
+.howto-top { margin: 0 0 14px 1.3em; font-size: 17px; line-height: 1.6; }
+.howto-top li { margin-bottom: 6px; }
+a.btn { text-decoration: none; }

@@ -6,7 +6,17 @@
   $('#modals').innerHTML = NT.settingsHTML({ cvd: true,
     extra: '<div class="setting-row"><span>お手本</span><button class="btn small" id="reset-tut">もう一度 見る</button></div>' +
       '<div class="setting-row"><span>記録</span><button class="btn small" id="clear-all">ぜんぶ けす</button></div>'
-  }) + NT.stampCardHTML();
+  }) + NT.stampCardHTML() +
+    '<div class="modal" id="howto-top" hidden role="dialog" aria-modal="true" aria-labelledby="howto-top-title"><div class="sheet">' +
+    '<h2 id="howto-top-title">あそびかた</h2>' +
+    '<ol class="howto-top">' +
+    '<li>「ゲームを えらぶ」から すきな ゲームを えらぶ（1回 30秒から）</li>' +
+    '<li>はじめての ゲームは、さいしょに お手本が 出ます</li>' +
+    '<li>「今日のチャレンジ」は みんな同じ問題。4つの ごうけい点で きそおう</li>' +
+    '<li>あそんだ日は スタンプが たまります</li></ol>' +
+    '<a class="btn primary wide" id="howto-try" href="games/stroop.html?tutorial=1">① 逆ストループの お手本を 見る</a>' +
+    '<button class="btn wide" data-close style="margin-top:8px">とじる</button>' +
+    '</div></div>';
 
   $('#open-settings').innerHTML = NT.icon.gear;
   $('#gear-ico').innerHTML = NT.icon.gear;
@@ -14,6 +24,15 @@
 
   NT.bindSettings();
   var paintCal = NT.bindStampCard();
+
+  /* キュッポ工房キット（https://kenji111w-tech.github.io/kit/）。一覧の「▶ チュートリアル」（?tutorial=1）から来たら、あそびかた */
+  function openHowto() {
+    NT.openModal('howto-top');
+    try { var k = window.KyuppoBrand; if (k && k.say) k.say('すきな ゲームを えらんでね。1回 30秒から だよ', { pos: 'top' }); } catch (e) {}
+  }
+  var KB = window.KyuppoBrand = window.KyuppoBrand || {};
+  KB.onTutorial = function () { if ($('#howto-top').hidden) openHowto(); };
+  if (/[?&]tutorial=1(&|$)/.test(location.search)) window.addEventListener('load', function () { if (!KB.ready && $('#howto-top').hidden) openHowto(); });
 
   function openSettings() { NT.sound.play('tap'); NT.openModal('settings'); }
   $('#open-settings').addEventListener('click', openSettings);

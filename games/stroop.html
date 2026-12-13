@@ -14,11 +14,13 @@
 <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
 <link rel="stylesheet" href="../css/common.css">
 <link rel="stylesheet" href="../css/stroop.css">
+<meta name="kyuppo-game" content="nou-tore">
 </head>
 <body>
 
 <!-- はじめる前 -->
 <section class="screen wrap" id="scr-ready">
+  <div id="other-games-slot"></div>
   <div class="bar">
     <a class="iconbtn" href="../index.html" id="to-top" aria-label="トップへ"></a>
     <h1>① 逆ストループ</h1>
@@ -39,7 +41,7 @@
 </section>
 
 <!-- プレイ中 -->
-<section class="screen" id="scr-play" hidden>
+<section class="screen" id="scr-play" data-kyuppo-play hidden>
   <div class="hud">
     <button class="iconbtn" id="quit" aria-label="やめる">やめる</button>
     <div class="timebox">
@@ -84,5 +86,6 @@
 <script src="../js/sound.js"></script>
 <script src="../js/ui.js"></script>
 <script src="stroop.js"></script>
+<script src="https://kenji111w-tech.github.io/kit/kyuppo-brand.js" defer></script>
 </body>
 </html>
