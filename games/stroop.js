@@ -356,6 +356,24 @@
     return lines.join('\n');
   }
 
+  /* 結果を画像で保存（../js/kyu-daily.js：このゲームの中だけで 完結）。ふつう・上級・今日のチャレンジ どれでも */
+  var lastCard = null;
+  function bindCard(rec, cmp, m) {
+    var KD = window.KyuDaily, btn = $('#res-card');
+    var info = {
+      game: '逆ストループ', mode: isChallenge ? '今日のチャレンジ' : (m === 'hard' ? '上級' : 'ふつう') + ' Lv.' + rec.lv, date: NT.today(),
+      score: rec.score, unit: '点', newBest: !!(cmp.isBest && !cmp.firstTime),
+      lines: ['正答率 ' + Math.round(rec.acc * 100) + '%（' + rec.correct + '/' + rec.total + '）', '平均 回答時間 ' + (rec.avg / 1000).toFixed(2) + '秒', '最大コンボ ' + rec.combo]
+    };
+    lastCard = function () { return KD ? KD.card(info) : null; };
+    btn.hidden = !KD;
+    btn.addEventListener('click', function () {
+      var c = lastCard(); if (!c) return;
+      NT.sound.play('tap');
+      KD.save(c, 'nou-tore-stroop-' + info.date + '-' + rec.score + '.png', 'あたまの たいそう 逆ストループ', '逆ストループ ' + rec.score + '点');
+    });
+  }
+
   function renderResult(rec, cmp, notes, newStamp, chFirst, m) {
     var el = $('#scr-result');
     var series = NT.store.dailySeries(GAME, m, 14);
@@ -386,7 +404,8 @@
     } else {
       shareText = shareTextFor(rec, m, cmp);
     }
-    h += '<div class="panel"><h3>けっかを おくる（問題の中身は 入りません）</h3>' + NT.shareBlockHTML(shareText) + '</div>';
+    h += '<div class="panel"><h3>けっかを おくる（問題の中身は 入りません）</h3>' + NT.shareBlockHTML(shareText) +
+      '<button class="btn wide card-btn" id="res-card">けっかを 画像で 保存</button></div>';
     var cs2 = isChallenge ? NT.challengeStatus() : null;
     if (cs2) cs2.next = NT.challengeNext(GAME);
     h += '<div class="res-actions">' +
@@ -395,6 +414,7 @@
       '<button class="btn" id="res-ready">' + (isChallenge ? 'もどる' : 'モードを えらぶ') + '</button></div>';
     el.innerHTML = h;
     NT.bindShare(shareText);
+    bindCard(rec, cmp, m);
     $('#res-stamps').addEventListener('click', function () { paintCal(); NT.openModal('stampcard'); });
     var ag = $('#again'); if (ag) ag.addEventListener('click', start);
     $('#res-ready').addEventListener('click', function () { paintReady(); show('scr-ready'); });
@@ -478,6 +498,7 @@
 
   // テスト・確認用に答えだけ見られるようにする（遊びには影響しない）
   window.__stroop = {
+    makeCard: function () { return lastCard ? lastCard() : null; },
     question: function () { return S && S.q ? { rule: S.q.rule, meaning: S.q.meaning, ink: S.q.ink, answer: S.q.answer } : null; },
     running: function () { return !!(S && S.running); }
   };

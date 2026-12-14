@@ -282,3 +282,4 @@ html:not(.cvd) .cbtn .shape, html:not(.cvd) #wshape, html:not(.cvd) #tut-wshape 
   :root[data-kyu-theme] #scr-result .res-score .newbest { margin-top: 8px; }
   :root[data-kyu-theme] #scr-result .stats div, :root[data-kyu-theme] #scr-result .cmp div { padding-top: 4px; padding-bottom: 4px; }
 }
+.card-btn { margin-top: 10px; min-height: 48px; } /* 結果を画像で保存（js/kyu-daily.js） */
