@@ -16,7 +16,7 @@
 }
 :root[data-kp="paper"] .mode-btn[aria-pressed="true"], :root[data-kp="paper"] .challenge { background-color: var(--kp-blue); }
 :root[data-kp="paper"] .bar h1, :root[data-kp="paper"] .section-title, :root[data-kp="paper"] .top-head h1 { color: var(--kp-blue); }
-:root[data-kp="paper"] .res-score .num, :root[data-kp="paper"] .scorebox b { color: var(--kp-blue); }
+:root[data-kp="paper"] .res-score .num { color: var(--kp-blue); }
 
 :root[data-kp="night"][data-kyu-theme] {
   --kyu-bg: #1D2433; --kyu-bg-2: #212A3B; --kyu-surface: #263049; --kyu-surface-2: #2E3955;
@@ -25,7 +25,13 @@
   --bg: var(--kyu-bg); --bg-2: var(--kyu-bg-2); --card: var(--kyu-surface); --card-2: var(--kyu-surface-2);
   --kp-blue: #6F8FD8; --kp-blue-2: #2F4A8A;
 }
-:root[data-kp="night"][data-kyu-theme] body {
+:root[data-kp="night"] {   /* 数字の 4本（kyu-ui.css なし・css/theme.css の 変数を 上書き） */
+  --bg: #1D2433; --bg-2: #212A3B; --card: #263049; --card-2: #2E3955; --ink: #F6F4EE; --ink-2: #AEB6C8; --line: #3B4767;
+  --accent: #F5C21B; --accent-ink: #23262E; --good: #6CC89A; --bad: #F08A72; --gold: #F5C21B;
+  --board: #19202E; --board-line: #2C3650; --cell: #242D44; --cell-line: #313C58; --op: #2E3955; --tile: #F6F4EE; --tile-ink: #23262E;
+  --kp-blue: #6F8FD8; --kp-blue-2: #2F4A8A;
+}
+:root[data-kp="night"] body {
   background-color: var(--kyu-bg);
   background-image: linear-gradient(rgba(111, 143, 216, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(111, 143, 216, .05) 1px, transparent 1px);
   background-size: 22px 22px;
@@ -45,8 +51,9 @@
 /* ---------- 案内役キュッポ（kyu-guide.js） ---------- */
 .kg-host { position: relative; }
 .kg-kyu { display: block; height: auto; transform-origin: 50% 100%; pointer-events: none; user-select: none; -webkit-user-select: none; }
-.kg-ready { position: absolute; right: 8px; bottom: 6px; width: 46px; animation: kg-idle 2.4s ease-in-out infinite; }
+.kg-ready { position: absolute; right: 8px; top: 8px; width: 46px; animation: kg-idle 2.4s ease-in-out infinite; }
 .kg-top { display: inline-block; width: 34px; margin: -10px 0 -6px 8px; vertical-align: middle; animation: kg-idle 2.4s ease-in-out infinite; }
+.kg-bar { width: 44px; flex: none; margin: -6px 8px -6px auto; animation: kg-idle 2.4s ease-in-out infinite; }
 .kg-play { width: 34px; flex: none; margin: 0 -4px 0 -2px; }
 .kg-res { position: absolute; right: 8px; top: 8px; width: 50px; }
 .kg-kyu.kg-cheer { animation: kg-cheer .7s cubic-bezier(.3, 1.6, .5, 1) both; }
@@ -55,4 +62,5 @@
 @keyframes kg-cheer { 0% { transform: translateY(0) scale(1.06, .92); } 40% { transform: translateY(-16%) scale(.95, 1.06) rotate(-4deg); } 70% { transform: translateY(-6%) rotate(3deg); } 100% { transform: none; } }
 @keyframes kg-flinch { 0% { transform: none; } 20% { transform: translateX(-5%) scale(1.08, .9) rotate(-6deg); } 45% { transform: translateX(4%) rotate(4deg); } 70% { transform: translateX(-2%) rotate(-2deg); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .kg-kyu, .kg-kyu.kg-cheer, .kg-kyu.kg-flinch { animation: none; } }
-@media (max-width: 359px) { .kg-play { width: 26px; margin: 0 -8px 0 -6px; } .kg-ready { width: 38px; } }
+@media (max-width: 359px) { .kg-bar { width: 44px; flex: none; margin: -6px 8px -6px auto; animation: kg-idle 2.4s ease-in-out infinite; }
+.kg-play { width: 26px; margin: 0 -8px 0 -6px; } .kg-ready { width: 38px; } }

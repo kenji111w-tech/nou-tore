@@ -12,12 +12,12 @@ NAME = os.path.basename(REPO)
 BRAND = '/home/claude/brand/bible/'
 CONF = {   # 曲・音量・色・ゲームの 入口・テスト用の フック
     'nou-tore': ('focus', 0.16, 'paper', 'games/stroop.html', None),
-    'kioku-no-heya': ('kioku', 0.16, 'paper', 'index.html', '__memory'),
-    'keisan-domino': ('domino', 0.17, 'paper', 'index.html', '__domino'),
-    'hitofude': ('hitofude', 0.15, 'paper', 'index.html', '__hitofude'),
+    'kioku-no-heya': ('kioku', 0.14, 'paper', 'index.html', '__memory'),
+    'keisan-domino': ('domino', 0.22, 'paper', 'index.html', '__domino'),
+    'hitofude': ('hitofude', 0.16, 'paper', 'index.html', '__hitofude'),
     'kotoba-tsunagi': ('kotoba', 0.15, 'adult', 'index.html', '__kotoba'),
-    'matchbou': ('numa', 0.16, 'night', 'index.html', '__mb'),
-    'ten-puzzle': ('numa', 0.16, 'night', 'index.html', '__tp'),
+    'matchbou': ('numa', 0.21, 'night', 'index.html', '__mb'),
+    'ten-puzzle': ('numa', 0.21, 'night', 'index.html', '__tp'),
     'tashite-ten': ('numb', 0.15, 'night', 'index.html', '__tt'),
     'suuji-tsunagi': ('numb', 0.15, 'night', 'index.html', '__sn'),
 }
@@ -64,9 +64,11 @@ with sync_playwright() as p:
         ok(mood(pg, 'kg-ready') == 'normal' and pg.evaluate("document.getElementById('kg-ready').naturalWidth > 0"), 'はじめる前：キュッポ（リグ・ふつう）')
         ok(pg.evaluate("(function(i){ return i.tagName === 'IMG' && i.alt === '' && i.getAttribute('aria-hidden') === 'true'; })(document.getElementById('kg-ready'))"), 'キュッポは <img>（番号の「1」が 文字に まざらない・読み上げない）')
         # 曲（BGM ON）
-        start(pg); pg.wait_for_timeout(2600)
+        start(pg)
+        try: pg.wait_for_function("(()=>{const i=%s.sound.music(); return i && i.playing===%s})()" % (NS, json.dumps(TRACK)), timeout=15000)
+        except Exception: pass
         info = pg.evaluate(NS + ".sound.music()")
-        ok(info and info.get('want') == TRACK and abs(info.get('target', 0) - VOL) < 1e-6, '遊ぶ 間：曲「%s」（音量 %.2f）' % (TRACK, VOL), info)
+        ok(info and info.get('playing') == TRACK and abs(info.get('target', 0) - VOL) < 1e-6, '遊ぶ 間：曲「%s」（音量 %.2f）' % (TRACK, VOL), info)
         ok(mood(pg, 'kg-play') == 'focused', '遊ぶ 間＝しゅうちゅう')
         pg.evaluate(NS + ".store.settings().se = false")   # 音 OFF でも 表情は 変わる
         pg.evaluate(NS + ".sound.play('miss'); " + NS + ".sound.play('nope')"); ok(mood(pg, 'kg-play') == 'worried', 'まちがい＝こまった（音 OFF でも）')

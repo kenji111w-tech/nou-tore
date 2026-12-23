@@ -14,6 +14,7 @@
   var GOOD = { pon: 1, combo: 1, chain: 1, nice: 1, make: 1, chime: 1, place: 0, step: 0, clack: 0 };
   var GREAT = { solve: 1, clear: 1, sparkle: 1, win: 1, clean: 1, streak: 1, fanfare: 1, fall: 1 };
   var BAD = { miss: 1, nope: 1, lose: 1, stuck: 1, timeup: 1, give: 1 };
+  ((document.documentElement.getAttribute('data-kg-bad') || '').split(/\s+/)).forEach(function (k) { if (k) BAD[k] = 1; });   // ゲームごとの「こまる」音（例：しりとりの undo）
   var cache = {}, imgs = {}, back = null, blinkT = null, lastBad = 0;
   function src(m) { return cache[m] || (cache[m] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(R.svg(m, { size: 120 }))); }
   function reduced() { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
@@ -34,7 +35,9 @@
   function visible(id) { var s = document.getElementById(id); return !!(s && !s.hidden); }
   /* ---------- 置く 場所 ---------- */
   function place() {
-    var hero = $('#scr-ready #hero') || $('#scr-ready .hero'), h1 = !hero && $('#scr-ready .bar h1');
+    var gear = $('#scr-ready .bar .title-logo') && $('#scr-ready .bar #open-settings');   // 数字・ことば：タイトルの 列（設定の 左）
+    if (gear && !(imgs.ready && gear.parentNode.contains(imgs.ready))) { imgs.ready = imgs.ready || mk('kg-ready', 'kg-bar'); gear.parentNode.insertBefore(imgs.ready, gear); }
+    var hero = !gear && ($('#scr-ready #hero') || $('#scr-ready .hero')), h1 = !gear && !hero && $('#scr-ready .bar h1');
     if (hero && !(imgs.ready && hero.contains(imgs.ready))) { imgs.ready = imgs.ready || mk('kg-ready', 'kg-ready'); hero.classList.add('kg-host'); hero.appendChild(imgs.ready); }
     if (h1 && !(imgs.ready && h1.contains(imgs.ready))) { imgs.ready = imgs.ready || mk('kg-ready', 'kg-top'); h1.appendChild(imgs.ready); }
     var top = $('.top-head ~ .section-title');
@@ -63,11 +66,12 @@
     }, 3800);
   }
   /* ---------- できごと → 表情 ---------- */
-  function react(name) {
+  function react(name, arg) {
     var i = imgs.play;
     if (!i || !visible('scr-play')) return;
     var mood = null, pose = null, hold = 0;
     if (BAD[name]) { mood = 'worried'; pose = 'flinch'; hold = 1800; lastBad = Date.now(); }
+    else if (name === 'streak' && arg >= 10) { mood = 'proud'; pose = 'cheer'; hold = 1800; }   // 10 連続〜＝えっへん
     else if (GREAT[name]) { mood = 'excited'; pose = 'cheer'; hold = 1500; }
     else if (GOOD[name]) { mood = 'happy'; pose = 'cheer'; hold = 1000; }
     else if (name === 'hint') { mood = 'wink'; hold = 1600; }
@@ -78,7 +82,7 @@
     if (hold) back = setTimeout(function () { set(i, 'focused'); }, hold);
   }
   var play0 = NS.sound.play;
-  NS.sound.play = function (name) { try { react(name); } catch (e) {} return play0.apply(this, arguments); };
+  NS.sound.play = function (name, arg) { try { react(name, arg); } catch (e) {} return play0.apply(this, arguments); };
   /* ---------- 画面の 切りかえ ---------- */
   function onScreens() {
     place();
