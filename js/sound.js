@@ -1,6 +1,20 @@
-/* 効果音とBGM（Web Audio で合成。音声ファイルなし） */
+/* 効果音とBGM。効果音は Web Audio で合成。
+   BGM は オリジナル曲「しずかな 集中」（audio/focus.m4a・kyu-music.js で 切れ目なく ループ）。
+   曲が 読めないとき（file:// など）は これまでの 合成の BGM で 鳴らす */
 (function () {
   'use strict';
+  // audio/ の 場所：この sound.js（js/sound.js）から見て ../audio/（トップ・games/ の どちらから 読んでも 同じ）
+  var AUDIO = (function () { try { return new URL('../audio/', document.currentScript.src).href; } catch (e) { return 'audio/'; } })();
+  var MUS = null;
+  function music() {
+    if (!MUS && window.KyuMusic && ensure()) {
+      MUS = window.KyuMusic.create({ tracks: { focus: { url: AUDIO + 'focus.m4a', len: 76.8 } }, vol: 0.16, fade: 0.5,
+        ctx: function () { return ctx; }, dest: function () { return bgmGain; } });
+      MUS.unlock();
+    }
+    return MUS;
+  }
+  function musicOk() { var m = music(); return !!(m && m.info().failed.indexOf('focus') < 0); }
   var NT = (window.NT = window.NT || {});
   var ctx = null, master = null, bgmGain = null;
   var bgmTimer = null, bgmStep = 0, bgmNext = 0, bgmWanted = false;
@@ -23,7 +37,7 @@
   // iOS はユーザー操作の中で resume が必要
   function unlock() {
     var c = ensure();
-    if (c && c.state === 'suspended') { try { c.resume(); } catch (e) { /* noop */ } }
+    if (c && c.state !== 'running') { try { c.resume(); } catch (e) { /* noop */ } }   // suspended / interrupted（iOS の電話など）
   }
   ['pointerdown', 'touchend', 'keydown'].forEach(function (ev) {
     window.addEventListener(ev, unlock, { passive: true });
@@ -104,6 +118,12 @@
       if (!bgmOn()) return;
       var c = ensure();
       if (!c || bgmTimer) return;
+      if (musicOk()) {   // オリジナル曲（読めていなければ 読んでから 鳴る）
+        bgmGain.gain.cancelScheduledValues(c.currentTime);
+        bgmGain.gain.setValueAtTime(1, c.currentTime);
+        MUS.setTrack('focus');
+        return;
+      }
       bgmStep = 0;
       bgmNext = c.currentTime + 0.1;
       bgmGain.gain.cancelScheduledValues(c.currentTime);
@@ -114,6 +134,7 @@
     },
     bgmStop: function (keepWanted) {
       if (!keepWanted) bgmWanted = false;
+      if (MUS) MUS.setTrack(null);
       if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
       if (ctx && bgmGain) {
         bgmGain.gain.cancelScheduledValues(ctx.currentTime);
@@ -124,9 +145,10 @@
     // 設定を変えたとき鳴っている BGM に反映
     refresh: function () {
       if (!bgmOn()) NT.sound.bgmStop(true);
-      else if (bgmWanted && !bgmTimer) NT.sound.bgmStart();
+      else if (bgmWanted && !bgmTimer && !(MUS && MUS.info().want)) NT.sound.bgmStart();
     },
-    isBgmPlaying: function () { return !!bgmTimer; }
+    isBgmPlaying: function () { return !!bgmTimer || !!(MUS && MUS.info().want); },
+    music: function () { return MUS ? MUS.info() : null; }
   };
 
   /* BGM：2小節×4 の短いループ（ペンタトニックの分散和音＋やわらかいベース） */
